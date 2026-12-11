@@ -1,0 +1,309 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#1F3864"><title>Avenue Strikers - Team Planner</title><style>
+:root{--navy:#1F3864;--bg:#f2f4f8;--card:#fff;--mut:#6b7280;--g:#d4edda;--a:#fff3cd;--r:#f8d7da}
+*{box-sizing:border-box}body{margin:0;font:15px/1.4 -apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:#111;-webkit-text-size-adjust:100%}
+header{position:sticky;top:0;z-index:5;background:var(--navy);color:#fff}
+#hdr{padding:8px 12px 4px;display:flex;justify-content:space-between;font-size:14px}
+#tabs{display:flex;overflow-x:auto;gap:2px;padding:0 6px 6px;scrollbar-width:none}#tabs::-webkit-scrollbar{display:none}
+#tabs button{flex:0 0 auto;background:transparent;color:#cdd7ee;border:0;padding:8px 12px;border-radius:16px;font-size:14px}
+#tabs button.on{background:#fff;color:var(--navy);font-weight:600}
+main{padding:10px;max-width:760px;margin:0 auto;padding-bottom:60px}
+.card{background:var(--card);border-radius:12px;padding:12px;margin-bottom:10px;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.card.me{border:2px solid var(--navy)}
+h2{margin:0 0 6px;font-size:17px;color:var(--navy)}h3{margin:10px 0 2px;font-size:14px;color:var(--navy)}p{margin:6px 0}
+.muted{color:var(--mut);font-size:13px}.big{font-size:40px;font-weight:700;color:var(--navy)}.big small{font-size:16px;color:var(--mut)}
+.bar{height:8px;background:#e5e7eb;border-radius:4px;margin:6px 0;overflow:hidden}.bar i{display:block;height:100%;background:#5B9BD5}
+.pill{display:inline-block;padding:2px 9px;border-radius:10px;font-size:12px;font-weight:600}.green{background:var(--g)}.amber{background:var(--a)}.red{background:var(--r)}
+.row{display:flex;align-items:center;gap:10px}.grow{flex:1;min-width:0}.g{margin-top:6px;gap:12px;flex-wrap:wrap}
+.rk{width:28px;height:28px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:600;flex:0 0 auto}
+.idx{text-align:center;font-weight:700;font-size:18px;color:var(--navy)}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:13px}th,td{border-bottom:1px solid #e5e7eb;padding:6px 5px;text-align:left}th{background:#eef2fa}
+td.ov{background:#F4B183;font-weight:600}
+.kv{display:grid;grid-template-columns:1fr auto;gap:4px 10px;margin:8px 0;font-size:14px}.kv span{color:var(--mut)}.kv b{text-align:right}
+select,input[type=number]{width:100%;padding:9px 8px;font-size:16px;border:1px solid #cbd2dc;border-radius:8px;background:#fff}
+input.ovi,select.ovi{background:#F4B183;font-weight:600}
+label{display:block;font-size:12px;color:var(--mut);margin:6px 0 2px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}.three{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.hl{background:#eef2fa;border-radius:8px;padding:8px;margin-top:8px}.hl b{font-size:16px}
+.srow{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:6px 0;font-size:13px}.srow input{width:84px;flex:0 0 auto}
+button{background:var(--navy);color:#fff;border:0;border-radius:8px;padding:10px 14px;font-size:14px;margin:3px 0}
+button.danger{background:#b42318}button.lnk{background:transparent;color:#b42318;padding:2px 6px;margin:0}
+.bad{color:#b42318;font-size:13px}.okc{color:#2e7d32;font-weight:600}.pair{margin-bottom:10px}
+.role{padding:8px 0;border-bottom:1px solid #eef0f4;font-size:14px}.role:last-child{border:0}
+ul.n,ol.n{padding-left:20px;margin:6px 0}ul.n li,ol.n li{margin-bottom:5px}
+.psum{margin:8px 0;font-size:13px}
+</style></head>
+<body><header><div id="hdr"></div><div id="tabs"></div></header><main id="view"></main>
+<script>const DATA={"players": [["Avenue Strikers", "Akshay Loya", "Super Star", "Decent All Rounder"], ["Avenue Strikers", "Amol Lahoti", "Super Performer", "Bowler"], ["Avenue Strikers", "Anand Lahoti", "Super Performer", "Decent All Rounder"], ["Avenue Strikers", "Gaurav Loya", "Super Star", "Decent All Rounder"], ["Avenue Strikers", "Manish Bang", "Icon", "Batsman"], ["Avenue Strikers", "Manish Sarda", "Star", "Batsman"], ["Avenue Strikers", "Nilesh Panpaliya", "Super Icon", "Average"], ["Avenue Strikers", "Niraj Mundhada", "Icon", "All Rounder"], ["Avenue Strikers", "Pavan Lahoti", "Icon Plus", "Batsman"], ["Avenue Strikers", "Tushar Mandhane", "Star", "All Rounder"], ["A₹thsankalp Capitals", "Abhishek Mohta", "Icon Plus", "Batsman"], ["A₹thsankalp Capitals", "Amol Miniyar", "Icon", "Bowler"], ["A₹thsankalp Capitals", "Arvind Toshniwal", "Star", "Below Average"], ["A₹thsankalp Capitals", "Dhiraj Baheti", "Super Performer", "Decent All Rounder"], ["A₹thsankalp Capitals", "Gaurang Rathi", "Super Performer", "Decent All Rounder"], ["A₹thsankalp Capitals", "Keshav Baldawa", "Super Icon", "All Rounder"], ["A₹thsankalp Capitals", "Rahul Bajaj", "Super Star", "Batsman"], ["A₹thsankalp Capitals", "Shivam Sarda", "Star", "Decent All Rounder"], ["A₹thsankalp Capitals", "Sulabh Laddha", "Super Star", "All Rounder"], ["A₹thsankalp Capitals", "Vinay Kabra", "Icon", "Average"], ["BOONGG Riders", "Abhishek Bang", "Icon", "All Rounder"], ["BOONGG Riders", "Abhishek Mandhana", "Super Icon", "All Rounder"], ["BOONGG Riders", "Ashvin Gandhi", "Icon Plus", "Batsman"], ["BOONGG Riders", "Chetan Kabra Kabra", "Star", "Below Average"], ["BOONGG Riders", "Rahul Jajoo", "Star", "Below Average"], ["BOONGG Riders", "Rahul Sarda", "Icon", "Decent All Rounder"], ["BOONGG Riders", "Raunak Chandak", "Super Performer", "Decent All Rounder"], ["BOONGG Riders", "Shubham Bhutada", "Super Star", "Decent All Rounder"], ["BOONGG Riders", "Yash Bhutada", "Super Performer", "Decent All Rounder"], ["BOONGG Riders", "Yogesh Daga", "Super Star", "Average"], ["CTRL + ALT + WIN", "Anup Malpani", "Super Star", "Average"], ["CTRL + ALT + WIN", "Ashish Zawar", "Super Star", "Average"], ["CTRL + ALT + WIN", "Harish Rathi", "Icon", "Average"], ["CTRL + ALT + WIN", "Kailas Chandak", "Super Performer", "Bowler"], ["CTRL + ALT + WIN", "Madhur Nawandar", "Super Icon", "All Rounder"], ["CTRL + ALT + WIN", "Manish Gattani", "Icon", "Average"], ["CTRL + ALT + WIN", "Navneet Rathi", "Star", "Below Average"], ["CTRL + ALT + WIN", "Padmesh Lahoti", "Super Performer", "Batsman"], ["CTRL + ALT + WIN", "Somnath Jaju", "Star", "Below Average"], ["CTRL + ALT + WIN", "Sumeet Bharadia", "Icon Plus", "All Rounder"], ["GMotors Rider", "Abhishek Samdani", "Star", "Batsman"], ["GMotors Rider", "Arun Innani", "Star", "Average"], ["GMotors Rider", "Harish Jakhotiya", "Icon Plus", "All Rounder"], ["GMotors Rider", "Rakesh Kabra", "Icon", "Bowler"], ["GMotors Rider", "Sarvesh Rathi", "Super Performer", "Bowler"], ["GMotors Rider", "Shailesh Somani", "Super Star", "Average"], ["GMotors Rider", "Shravan Rathi", "Super Icon", "All Rounder"], ["GMotors Rider", "Somesh Rathi", "Super Performer", "Bowler"], ["GMotors Rider", "Suraj Loya", "Icon", "Decent All Rounder"], ["GMotors Rider", "Yogesh Tapdiya", "Super Star", "Bowler"], ["Iconic Gladiators", "Anand Rathi", "Super Icon", "All Rounder"], ["Iconic Gladiators", "Bhavik Dhoot", "Icon Plus", "All Rounder"], ["Iconic Gladiators", "Darshan Karwa", "Super Star", "Below Average"], ["Iconic Gladiators", "Nikhil Mantri", "Star", "Average"], ["Iconic Gladiators", "Mayur Baheti", "Super Performer", "All Rounder"], ["Iconic Gladiators", "Nand Heda", "Icon", "Bowler"], ["Iconic Gladiators", "Niraj Jaju", "Star", "Average"], ["Iconic Gladiators", "Pawan Sharda", "Super Performer", "Average"], ["Iconic Gladiators", "Sagar Baheti", "Icon", "Decent All Rounder"], ["Iconic Gladiators", "Tushar Chandak", "Super Star", "Decent All Rounder"], ["Kriti's Marvel", "Ajab Maheshwari", "Icon", "All Rounder"], ["Kriti's Marvel", "Akash Bhakkad", "Super Performer", "Bowler"], ["Kriti's Marvel", "Darshan Totala", "Super Star", "Below Average"], ["Kriti's Marvel", "Deepak Bang", "Super Star", "Batsman"], ["Kriti's Marvel", "Gaurav Bhandari", "Star", "All Rounder"], ["Kriti's Marvel", "Gopal Bharadiya", "Star", "Decent All Rounder"], ["Kriti's Marvel", "Hitesh Chandak", "Icon", "Decent All Rounder"], ["Kriti's Marvel", "Jayesh Attal", "Super Performer", "Below Average"], ["Kriti's Marvel", "Prateek Lohiya", "Icon Plus", "Decent All Rounder"], ["Kriti's Marvel", "Sampat Somani", "Super Icon", "All Rounder"], ["Rentylyst Dhurandharz", "Amit Jhawar", "Super Performer", "All Rounder"], ["Rentylyst Dhurandharz", "Amit Rathi", "Super Star", "Average"], ["Rentylyst Dhurandharz", "Amol Baheti", "Super Star", "Below Average"], ["Rentylyst Dhurandharz", "Chirag Baheti", "Super Icon", "All Rounder"], ["Rentylyst Dhurandharz", "Govind Bhattad", "Star", "Average"], ["Rentylyst Dhurandharz", "Harshal Bhattad", "Icon Plus", "All Rounder"], ["Rentylyst Dhurandharz", "Keval Indani", "Super Performer", "Average"], ["Rentylyst Dhurandharz", "Pratik Mundada", "Star", "All Rounder"], ["Rentylyst Dhurandharz", "Sachin Bhattad", "Icon", "Average"], ["Rentylyst Dhurandharz", "Sushil Mundada", "Icon", "Below Average"], ["Salad Super King", "Ajay Maheshwari", "Icon Plus", "Average"], ["Salad Super King", "Atul Sarda", "Star", "Bowler"], ["Salad Super King", "Kailash Toshniwal", "Icon", "All Rounder"], ["Salad Super King", "Krishna Inani", "Icon", "All Rounder"], ["Salad Super King", "Pavan Kabra", "Super Performer", "Bowler"], ["Salad Super King", "Piyush Biyani", "Super Performer", "Average"], ["Salad Super King", "Sagar Chandak", "Super Icon", "All Rounder"], ["Salad Super King", "Siddhesh Rathi", "Star", "Below Average"], ["Salad Super King", "Sumit Rathi", "Super Star", "Decent All Rounder"], ["Salad Super King", "Yogesh Bhandari", "Super Star", "Average"], ["ShreeKrishna Avatars", "Akshay Baldi", "Star", "Average"], ["ShreeKrishna Avatars", "Akshay Rathi", "Star", "Average"], ["ShreeKrishna Avatars", "Anand Bang", "Icon Plus", "All Rounder"], ["ShreeKrishna Avatars", "Dattaprasad Sohani", "Icon", "Batsman"], ["ShreeKrishna Avatars", "Nitin Bhattad", "Super Star", "Average"], ["ShreeKrishna Avatars", "Pritish Asawa", "Super Performer", "Decent All Rounder"], ["ShreeKrishna Avatars", "Pushkar Kalantri", "Super Star", "Average"], ["ShreeKrishna Avatars", "Rahul Rathi", "Super Icon", "All Rounder"], ["ShreeKrishna Avatars", "Saket Soni", "Icon", "All Rounder"], ["ShreeKrishna Avatars", "Sanket Chichani", "Super Performer", "Average"], ["Stallions Striker", "Abhijit Pasari", "Super Star", "Average"], ["Stallions Striker", "Ketan Dad", "Icon", "Decent All Rounder"], ["Stallions Striker", "Sanket Lohiya", "Icon", "Decent All Rounder"], ["Stallions Striker", "Nikhil Chandak", "Super Icon", "Batsman"], ["Stallions Striker", "Nikhil Panpaliya", "Star", "Average"], ["Stallions Striker", "Pankaj Chandak", "Super Star", "Average"], ["Stallions Striker", "Pankaj Mantri", "Icon Plus", "Decent All Rounder"], ["Stallions Striker", "Paresh Bhutada", "Super Performer", "Decent All Rounder"], ["Stallions Striker", "Pavan Sarda", "Super Performer", "Average"], ["Stallions Striker", "Rahul Mundada", "Star", "All Rounder"], ["TeamOne Titans", "Ankur Dhoot", "Icon", "Batsman"], ["TeamOne Titans", "Bhavesh Somani", "Super Icon", "All Rounder"], ["TeamOne Titans", "Chetan Rathi", "Super Performer", "Bowler"], ["TeamOne Titans", "Shreeram Somani", "Star", "Batsman"], ["TeamOne Titans", "Laxmikant Zanwar", "Super Star", "Below Average"], ["TeamOne Titans", "Madhup Maheshwari", "Super Star", "Decent All Rounder"], ["TeamOne Titans", "Pritam Lahoti", "Super Performer", "Bowler"], ["TeamOne Titans", "Dhiraj Jaju", "Star", "Average"], ["TeamOne Titans", "Sumit Dammani", "Icon", "All Rounder"], ["TeamOne Titans", "Yogesh Panpaliya", "Icon Plus", "All Rounder"]], "pairs": [["Pavan Lahoti", "Gaurav Loya"], ["Niraj Mundhada", "Akshay Loya"], ["Manish Bang", "Manish Sarda"], ["Nilesh Panpaliya", "Tushar Mandhane"]]};</script><script>/* Avenue Strikers - offline team planner. All logic runs on the device. */
+const ME="Avenue Strikers", KEY="avenueStrikersApp.v1";
+const CAT_DEF=[["Super Icon","Top",6],["Icon Plus","Top",5],["Icon","Top",4],["Super Performer","Not opening",3],["Super Star","Lower",2],["Star","Lower",1]];
+const CAP_DEF=[["All Rounder",3,3,1],["Decent All Rounder",2.5,2.5,1],["Batsman",2,3,0],["Bowler",2,1,1],["Average",1,1,0],["Below Average",0.5,0.5,0]];
+const SET_DEF=[["M","Matches per team",4],["O","Overs per match (one over per bowler)",7],["STR","Strong opener if opener pts >=",2.5],["WC","Weight: Capability score",50],["WB","Weight: Bowling (main-bowler overs)",30],["WO","Weight: Opening strength",20],["GAP","Batsman vs Bowler lean gap for 'heavy' style",2],["ARH","All-rounder heavy if (All Rounders + Decent) >=",6],["VS","Very Strong if index >= avg + x std dev",0.7],["ST","Strong if index >= avg + x std dev",0.2],["AV","Average if index >= avg - x std dev",0.7],["WOK","Verdict: bowling OK if forced weak overs <=",4],["OPK","Verdict: openers OK if weak openers <=",2],["MAXC","Max capability pts per player (for %)",3],["MAXO","Max opener pts per player (for %)",3],["BHI","Batting threat High if batting pts >=",22],["BMED","Batting threat Medium if batting pts >=",20],["ASTR","Bowling attack Strong if quality overs >=",24],["AFAIR","Bowling attack Fair if quality overs >=",20],["GT","Matchup 'Tough' if index gap <",3],["GC","Matchup 'Competitive' if gap <",10],["GF","Matchup 'Favourable' if gap <",20]];
+const BAT_NOTES={"Pavan Lahoti":"Anchor top-order batter; plays the long innings.","Manish Bang":"Reliable top-order batter and opener.","Niraj Mundhada":"All Rounder opener; sets the tempo.","Nilesh Panpaliya":"Super Icon returning to match rhythm: opens once in our lightest match with support, bats in the top order otherwise.","Anand Lahoti":"Power hitter and finisher (overs 6-7); bats with a calm partner who rotates the strike.","Amol Lahoti":"Lower-order hitter; our specialist bowler (new ball and/or last over).","Akshay Loya":"Decent All Rounder opener.","Gaurav Loya":"Decent All Rounder building match practice; a low-pressure chance to open.","Manish Sarda":"Steady Batsman; strike-rotating opening partner.","Tushar Mandhane":"All Rounder opener; a supportive partner."};
+const KEYTXT={"Tough match":"A close match, decided by the opening pair and the part-time over. Stay disciplined and keep Anand for the finish.","Competitive":"Winnable with a good start: win the powerplay with the opening pair and keep the part-time over in the middle overs.","Favourable":"We should be comfortable - a good match to give Nilesh and Gaurav match time.","Strong favourite":"A good match to build confidence and rhythm for Nilesh, Gaurav and the part-time bowlers."};
+let S=null, TAB="home", CUR=null, OPEN={}, PTEAM=ME;
+
+/* ---------- state ---------- */
+function freshState(){
+  const st={v:1,players:DATA.players.map((r,i)=>({id:i,team:r[0],name:r[1],cat:r[2],cap:r[3],mc:null,mo:null,mm:null})),
+    caps:JSON.parse(JSON.stringify(CAP_DEF)),set:{},pairs:DATA.pairs.map(x=>x.slice()),planner:null};
+  SET_DEF.forEach(s=>st.set[s[0]]=s[2]);
+  return st;
+}
+function saveS(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function loadS(){
+  let st=null;try{st=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+  if(!st||!st.players||st.players.length!==DATA.players.length)st=freshState();
+  SET_DEF.forEach(s=>{if(st.set[s[0]]==null)st.set[s[0]]=s[2]});
+  return st;
+}
+const P=k=>S.set[k];
+const r1=x=>Math.round(x*10)/10;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const catRow=c=>CAT_DEF.find(x=>x[0]===c)||[c,"?",0];
+const capRow=c=>S.caps.find(x=>x[0]===c)||[c,0,0,0];
+const f1=x=>(Math.round(x*10)/10).toString();
+
+/* ---------- model ---------- */
+function eff(p){
+  const r=capRow(p.cap), g=catRow(p.cat)[1];
+  const cp=p.mc!=null?p.mc:r[1], op=p.mo!=null?p.mo:r[2], mb=p.mm!=null?p.mm:r[3];
+  return {cp,op,mb,g,opc:g==="Not opening"?0:op,ovr:(p.mc!=null||p.mo!=null||p.mm!=null)};
+}
+function teamMetrics(team){
+  const M=P("M"),O=P("O");
+  const pl=S.players.filter(p=>p.team===team).slice(0,10).map(p=>Object.assign({p},eff(p)));
+  const n=pl.length;
+  const cap=pl.reduce((a,x)=>a+x.cp,0), Q=pl.reduce((a,x)=>a+x.mb,0);
+  const weak=Math.min(O*M,Math.max(n-Q,M*Math.max(0,O-Q)));
+  const best4=g=>{const v=pl.filter(x=>x.g===g).map(x=>x.opc).sort((a,b)=>b-a);while(v.length<4)v.push(0);return v.slice(0,4).reduce((a,b)=>a+b,0)};
+  const op=best4("Top")+best4("Lower");
+  const sT=pl.filter(x=>x.g==="Top"&&x.opc>=P("STR")).length, sL=pl.filter(x=>x.g==="Lower"&&x.opc>=P("STR")).length;
+  const sp=Math.min(sT,sL,M), half=Math.abs(Math.min(sT,M)-Math.min(sL,M)), wp=M-sp-half;
+  const capPct=n?r1(cap/(P("MAXC")*n)*100):0;
+  const qo=O*M-weak;
+  const idx=r1((P("WC")*capPct+P("WB")*qo/(O*M)*100+P("WO")*op/(P("MAXO")*2*M)*100)/(P("WC")+P("WB")+P("WO")));
+  const cnt={};S.caps.forEach(c=>cnt[c[0]]=pl.filter(x=>x.p.cap===c[0]).length);
+  const ar=(cnt["All Rounder"]||0), dar=(cnt["Decent All Rounder"]||0), bs=cnt["Batsman"]||0, bw=cnt["Bowler"]||0;
+  const style=ar+dar>=P("ARH")?"All-rounder heavy":bs-bw>=P("GAP")?"Batsman heavy":bw-bs>=P("GAP")?"Bowler heavy":"Balanced";
+  const wk=half+2*wp;
+  const verdict=(weak<=P("WOK")&&wk<=P("OPK"))?"Strong in both":weak<=P("WOK")?"Bowling strong, openers thin":wk<=P("OPK")?"Openers strong, bowling short":"Weak in both";
+  return {team,pl,n,cap,capPct,Q,weak,qo,op,sT,sL,sp,half,wp,wk,idx,cnt,ar,style,verdict,bat:pl.reduce((a,x)=>a+x.op,0),minweak:Math.max(0,O-Q)};
+}
+let CACHE=null;
+function compute(){
+  const teams=[...new Set(S.players.map(p=>p.team))];
+  const ms=teams.map(teamMetrics);
+  ms.sort((a,b)=>b.idx-a.idx||b.ar-a.ar);
+  const idxs=ms.map(m=>m.idx), mean=idxs.reduce((a,b)=>a+b,0)/idxs.length, sd=Math.sqrt(idxs.reduce((a,b)=>a+(b-mean)**2,0)/idxs.length);
+  ms.forEach((m,i)=>{m.rank=i+1;m.rating=m.idx>=mean+P("VS")*sd?"Very Strong":m.idx>=mean+P("ST")*sd?"Strong":m.idx>=mean-P("AV")*sd?"Average":"Below Average"});
+  const by={};ms.forEach(m=>by[m.team]=m);
+  const me=by[ME], opps=ms.filter(m=>m.team!==ME);
+  opps.forEach(m=>{
+    m.gap=r1(me.idx-m.idx);
+    m.matchup=m.gap<P("GT")?"Tough match":m.gap<P("GC")?"Competitive":m.gap<P("GF")?"Favourable":"Strong favourite";
+    m.batL=m.bat>=P("BHI")?"High":m.bat>=P("BMED")?"Medium":"Low";
+    m.attL=m.qo>=P("ASTR")?"Strong":m.qo>=P("AFAIR")?"Fair":"Lighter";
+  });
+  CACHE={all:ms,by,me,opps};
+  return CACHE;
+}
+
+/* ---------- squad plan (Avenue) ---------- */
+function squadPlan(){
+  const me=CACHE.me;
+  const squad=me.pl.slice().sort((a,b)=>catRow(b.p.cat)[2]-catRow(a.p.cat)[2]||(a.p.name<b.p.name?-1:1));
+  squad.forEach((x,i)=>x.ord=i);
+  const byName={};squad.forEach(x=>byName[x.p.name]=x);
+  const pairs=S.pairs.map((pr,i)=>{
+    const a=byName[pr[0]], b=byName[pr[1]];
+    const pts=(a?a.opc:0)+(b?b.opc:0);
+    const used=S.pairs.reduce((c,q)=>c+(q[0]===pr[0]||q[1]===pr[0]?1:0)+(q[0]===pr[1]||q[1]===pr[1]?1:0),0);
+    let chk="OK";
+    if(used>2)chk="A player is used twice";
+    else if(!(a&&b&&a.g==="Top"&&b.g==="Lower"))chk="Needs 1 top-category player + 1 Super Star/Star player";
+    return {i,a:pr[0],b:pr[1],pts,chk,key:pts+(10-i)/1000};
+  });
+  const sorted=pairs.slice().sort((x,y)=>y.key-x.key);
+  sorted.forEach((x,k)=>x.rank=k+1);
+  const parts=squad.filter(x=>!x.mb).map(x=>({x,key:1000+x.cp*100+catRow(x.p.cat)[2]+(40-x.ord)/1000})).sort((a,b)=>b.key-a.key);
+  const opensIn=n=>{const q=sorted.find(s=>s.a===n||s.b===n);return q?"Pair "+q.rank+" with "+(q.a===n?q.b:q.a):"Not in an opening pair"};
+  return {squad,pairs,sorted,parts,opensIn,mains:squad.filter(x=>x.mb).length};
+}
+
+/* ---------- text ---------- */
+function nm(lst){return lst.length?lst.map(x=>`${x.p.name} (${x.p.cat}, ${x.p.cap})`).join(", "):"none"}
+function playbook(t){
+  const pl=t.pl, mw=t.minweak;
+  const dev=pl.filter(x=>(x.g==="Top"||x.g==="Lower")&&x.op<P("STR"));
+  const keyb=pl.filter(x=>x.g==="Top"&&x.op>=P("STR"));
+  const part=pl.filter(x=>!x.mb).map(x=>x.p.name);
+  const spec=pl.filter(x=>x.p.cap==="Bowler");
+  const tg=part.slice(0,3).join(", ");
+  const batting=`Threat: ${t.batL} (${f1(t.bat)}/30 pts). Key batters (top-category): ${nm(keyb)}. `+(dev.length?`Openers still finding form (each opens once): ${nm(dev)}.`:"All of their opening-pool players are strong openers.");
+  const bowling=`Attack: ${t.attL} (${t.qo}/28 quality overs, ${t.Q} main bowlers). `+(spec.length?`Specialist bowlers: ${nm(spec)}. `:"No specialist Bowler. ")+(part.length?(mw>0?`Part-time bowlers they must use: ${part.join(", ")} (at least ${mw} part-time over(s) per match).`:`Part-time bowlers they must still fit in once across their matches: ${part.join(", ")}.`):"");
+  let bp;
+  if(t.attL==="Lighter")bp=`Be positive: they must bowl at least ${mw} part-time overs every match, so this is a good match for one of our lighter-pressure pairs (Pair 3 or 4). Target the overs of ${tg}.`;
+  else if(t.attL==="Fair")bp=`Expect about ${Math.max(mw,1)} part-time overs per match. A middle pair (Pair 2 or 3) is fine; keep Anand for overs 6-7 and target the overs of ${tg}.`;
+  else bp=`Good attack (${t.qo} quality overs): don't gamble early. Send one of our two strongest pairs (Pair 1 or 2), rotate the strike and keep wickets for overs 5-7, when Anand can hit.`;
+  let wp;
+  if(t.batL==="High")wp="Dangerous batting side: the part-time over goes to our steadiest part-timer, in overs 3-5 with a main bowler either side. Start with the new-ball pair to attack their openers.";
+  else if(t.batL==="Medium")wp="Balanced batting side: part-time over in overs 3-5; main bowlers at the start and the end.";
+  else wp="Lighter batting side: the ideal match for our least-experienced part-timer's over in overs 3-5, in low pressure.";
+  if(dev.length)wp+=" When "+dev.map(x=>x.p.name).join(" or ")+(dev.length===1?" opens":" open")+", use the new-ball pair straight away.";
+  return {batting,bowling,bp,wp,key:KEYTXT[t.matchup]};
+}
+
+/* ---------- ui helpers ---------- */
+const LC={"Tough match":"red","Competitive":"amber","Favourable":"green","Strong favourite":"green","High":"red","Medium":"amber","Low":"green","Strong":"red","Fair":"amber","Lighter":"green","Very Strong":"green","Average":"amber","Below Average":"red","Strong in both":"green","Weak in both":"red"};
+const pill=t=>`<span class="pill ${LC[t]||"amber"}">${esc(t)}</span>`;
+const pillR=t=>`<span class="pill ${t==="Very Strong"||t==="Strong"?"green":t==="Average"?"amber":"red"}">${esc(t)}</span>`;
+function sel(opts,val,onch,extra){return `<select ${extra||""} onchange="${onch}">`+opts.map(o=>{const v=Array.isArray(o)?o[0]:o,l=Array.isArray(o)?o[1]:o;return `<option value="${esc(v)}" ${v===val?"selected":""}>${esc(l)}</option>`}).join("")+"</select>"}
+function bar(v){return `<div class="bar"><i style="width:${Math.max(0,Math.min(100,v))}%"></i></div>`}
+
+/* ---------- views ---------- */
+function vHome(){
+  const C=CACHE, me=C.me, all=C.all;
+  const rows=[["Overall Index (0-100)",m=>m.idx],["Capability Score (of 30)",m=>m.cap],["Quality overs (of 28)",m=>m.qo],["Opening points (of 24)",m=>m.op],["Strong opening pairs (of 4)",m=>m.sp]].map(([lab,f])=>{
+    const mine=f(me), vals=all.map(f), rk=1+vals.filter(v=>v>mine).length;
+    const oth=all.filter(m=>m.team!==ME).sort((a,b)=>f(b)-f(a))[0];
+    return `<tr><td>${lab}</td><td><b>${f1(mine)}</b></td><td>${rk}/${all.length}</td><td>${f1(f(oth))} <small>${esc(oth.team)}</small></td></tr>`}).join("");
+  return `<div class="card"><h2>Where we stand</h2><div class="big">${f1(me.idx)}<small> / 100</small></div><div>${pillR(me.rating)} &nbsp; Rank <b>${me.rank}</b> of ${all.length}</div>${bar(me.idx)}
+  <div class="tw"><table><tr><th>Measure</th><th>Avenue</th><th>Rank</th><th>Best other</th></tr>${rows}</table></div></div>
+  <div class="card"><h2>Our strengths</h2><ul class="n">
+  <li>A batting core: Pavan Lahoti, Manish Bang and Manish Sarda are batters, backed by All Rounders Niraj and Tushar and Decent All Rounders Akshay, Gaurav and Anand.</li>
+  <li>Six main bowlers can bowl in every match; each match needs only one part-time over, taken in turns by Pavan, Manish Bang, Manish Sarda and Nilesh.</li>
+  <li>Finishing power: Anand Lahoti is a hard hitter for overs 6-7. Another hard hitter is Manish Sarda can be used in top order</li>
+  </ul></div>
+  <div class="card"><h2>Where we can grow</h2><ul class="n">
+  <li>Match rhythm: Nilesh and Gaurav are still building match practice. All 4 top-category players must open once, so Nilesh opens in our lightest match with a supportive partner.</li>
+  <li>Part-time overs: four of our batters bowl one over each across the 4 matches; we place them in overs 3-5.</li>
+  <li>Anand: batting consistency and running between the wickets are developing, so he bats late with a calm partner. As a Super Performer he is not in the opening pool.</li>
+  <li>Only one specialist Bowler (Amol), so the All Rounders share the bowling load.</li></ul><p class="muted">Notes above are the captain's written notes (they do not change when you edit points).</p></div>
+  <div class="card"><h2>Rules we plan around</h2><ul class="n">
+  <li>7 overs a match, one over per bowler: 7 different bowlers every match; everyone bowls at least once in the 4 matches.</li>
+  <li>Opening pair = 1 top-category player (Super Icon / Icon Plus / Icon) + 1 Super Star / Star player. Super Performers do not open. Nobody repeats.</li>
+  <li>12 teams, 2 groups of 6; we play 4 of our 5 group-mates.</li>
+  <li>Your points: open <b>Players</b>, pick a team and type your own points for any player. Everything recalculates on your phone.</li></ul></div>`;
+}
+function vTeams(){
+  return CACHE.all.map(m=>{
+    const o=OPEN["t"+m.team];
+    let det="";
+    if(o){
+      det=`<div class="kv"><span>Capability score</span><b>${f1(m.cap)}</b><span>Main bowlers</span><b>${m.Q}</b><span>Quality overs</span><b>${m.qo}/28</b><span>Weak overs forced</span><b>${m.weak}</b><span>Opening pts</span><b>${f1(m.op)}/24</b><span>Pairs strong/half/weak</span><b>${m.sp}/${m.half}/${m.wp}</b><span>Style</span><b>${m.style}</b><span>Verdict</span><b>${m.verdict}</b></div>
+      <div class="tw"><table><tr><th>Player</th><th>Cat.</th><th>Capability</th><th>Cap</th><th>Open</th><th>Bowl</th></tr>`+m.pl.map(x=>`<tr><td>${esc(x.p.name)}</td><td>${esc(x.p.cat)}</td><td>${esc(x.p.cap)}</td><td class="${x.ovr?"ov":""}">${f1(x.cp)}</td><td class="${x.ovr?"ov":""}">${x.g==="Not opening"?"-":f1(x.op)}</td><td>${x.mb?"Main":"Part"}</td></tr>`).join("")+`</table></div>`;
+    }
+    return `<div class="card ${m.team===ME?"me":""}" onclick="tog('t${m.team.replace(/'/g,"\\'")}')"><div class="row"><span class="rk">${m.rank}</span><div class="grow"><b>${esc(m.team)}</b><div class="muted">${m.style} - ${m.verdict}</div>${bar(m.idx)}</div><div class="idx">${f1(m.idx)}<br>${pillR(m.rating)}</div></div>${det}</div>`}).join("");
+}
+function vPlayers(){
+  const teams=CACHE.all.map(m=>m.team).sort((a,b)=>a===ME?-1:b===ME?1:a<b?-1:1);
+  const m=CACHE.by[PTEAM];
+  let h=`<div class="card"><label>Team</label>${sel(teams,PTEAM,"setTeam(this.value)")}<div id="psum" class="psum"></div>
+  <p class="muted">Type your own points to override the standard value (orange). Empty = standard. Capability and category can also be changed.</p></div>`;
+  const pls=S.players.filter(p=>p.team===PTEAM);
+  h+=pls.map(p=>{
+    const e=eff(p), r=capRow(p.cap);
+    return `<div class="card pc" id="pc${p.id}"><div class="row"><b class="grow">${esc(p.name)}</b>${e.ovr?`<button class="lnk" onclick="clr(${p.id})">Reset</button>`:""}</div>
+    <div class="two"><div><label>Category</label>${sel(CAT_DEF.map(c=>c[0]),p.cat,`setP(${p.id},'cat',this.value,1)`)}</div><div><label>Capability</label>${sel(S.caps.map(c=>c[0]),p.cap,`setP(${p.id},'cap',this.value,1)`)}</div></div>
+    <div class="three"><div><label>Capability pts</label><input type="number" step="0.5" min="0" max="10" inputmode="decimal" value="${p.mc!=null?p.mc:""}" placeholder="${r[1]}" class="${p.mc!=null?"ovi":""}" oninput="setN(${p.id},'mc',this.value)" onchange="rr()"></div>
+    <div><label>Opener pts</label><input type="number" step="0.5" min="0" max="10" inputmode="decimal" value="${p.mo!=null?p.mo:""}" placeholder="${r[2]}" class="${p.mo!=null?"ovi":""}" oninput="setN(${p.id},'mo',this.value)" onchange="rr()"></div>
+    <div><label>Main bowler</label><select class="${p.mm!=null?"ovi":""}" onchange="setMM(${p.id},this.value)"><option value="" ${p.mm==null?"selected":""}>Std (${r[3]?"Yes":"No"})</option><option value="1" ${p.mm===1?"selected":""}>Yes</option><option value="0" ${p.mm===0?"selected":""}>No</option></select></div></div>
+    <div class="muted" id="u${p.id}">Using: capability ${f1(e.cp)} - opener ${e.g==="Not opening"?"does not open":f1(e.op)} - ${e.mb?"main bowler":"part-time bowler"}</div></div>`}).join("");
+  return h;
+}
+function softPlayers(){
+  const m=CACHE.by[PTEAM], el=document.getElementById("psum");
+  if(el)el.innerHTML=`<b>${f1(m.idx)}</b> index - rank ${m.rank}/${CACHE.all.length} - ${pillR(m.rating)} - cap ${f1(m.cap)} - quality overs ${m.qo}/28 - opening ${f1(m.op)}/24`;
+  S.players.filter(p=>p.team===PTEAM).forEach(p=>{const e=eff(p),u=document.getElementById("u"+p.id);if(u)u.textContent=`Using: capability ${f1(e.cp)} - opener ${e.g==="Not opening"?"does not open":f1(e.op)} - ${e.mb?"main bowler":"part-time bowler"}`});
+}
+function vSquad(){
+  const q=squadPlan(), opts=q.squad.map(x=>x.p.name);
+  let h=`<div class="card"><h2>Opening pairs</h2><p class="muted">1 top-category player + 1 Super Star/Star player per pair. Nobody twice. Strength order is worked out for you.</p>`;
+  h+=q.pairs.map(p=>`<div class="pair"><div class="two">${sel(opts,p.a,`setPair(${p.i},0,this.value)`)}${sel(opts,p.b,`setPair(${p.i},1,this.value)`)}</div><div class="muted">Pair points <b>${f1(p.pts)}</b> - strength rank <b>${p.rank}</b> - ${p.chk==="OK"?'<span class="okc">OK</span>':'<span class="bad">'+esc(p.chk)+"</span>"}</div></div>`).join("")+"</div>";
+  h+=`<div class="card"><h2>Pairs, strongest first</h2><div class="tw"><table><tr><th>#</th><th>Pair</th><th>Pts</th></tr>${q.sorted.map(p=>`<tr><td>${p.rank}</td><td>${esc(p.a)} + ${esc(p.b)}</td><td>${f1(p.pts)}</td></tr>`).join("")}</table></div></div>`;
+  h+=`<div class="card"><h2>Part-time bowlers (steadiest first)</h2><ol class="n">${q.parts.slice(0,P("M")).map(x=>`<li>${esc(x.x.p.name)}</li>`).join("")||"<li>none</li>"}</ol><p class="muted">${q.mains} main bowlers, ${q.squad.length-q.mains} part-timers. Needed: ${P("M")*Math.max(0,P("O")-q.mains)} part-time overs in total (${Math.max(0,P("O")-q.mains)} per match).</p></div>`;
+  h+=`<div class="card"><h2>Every player's role</h2>`+q.squad.map(x=>`<div class="role"><b>${esc(x.p.name)}</b> <span class="muted">${esc(x.p.cat)} - ${esc(x.p.cap)}</span><br>${esc(BAT_NOTES[x.p.name]||"")}<br><span class="muted">${x.mb?"Main bowler - bowls in every match.":"Part-time bowler: 1 over in one match (overs 3-5)."} ${esc(q.opensIn(x.p.name))}.</span></div>`).join("")+"</div>";
+  return h;
+}
+function vPlanner(){
+  const C=CACHE,q=squadPlan(),names=C.opps.map(o=>o.team);
+  if(!S.planner||S.planner.some(n=>!names.includes(n))){const o=names;S.planner=[o[2],o[5],o[7],o[10]].map((n,i)=>n||o[i]);saveS()}
+  const rows=S.planner.map((n,i)=>({i,t:C.by[n]}));
+  const ak=r=>r.t.qo+r.t.idx/1000-r.i/1e6, bk=r=>r.t.bat+r.t.idx/1000-r.i/1e6;
+  const ar=rows.slice().sort((a,b)=>ak(b)-ak(a)), br=rows.slice().sort((a,b)=>bk(b)-bk(a));
+  rows.forEach(r=>{r.ar=ar.indexOf(r)+1;r.br=br.indexOf(r)+1;r.pair=q.sorted[r.ar-1];r.pt=q.parts[r.br-1]});
+  let h=`<div class="card"><h2>Match Planner</h2><p class="muted">Pick the 4 real group opponents. The opening pair and part-time bowler are assigned for you. (Pre-filled teams are only an example.)</p></div>`;
+  h+=rows.map(r=>{
+    const pb=playbook(r.t), dup=S.planner.filter(n=>n===r.t.team).length>1;
+    return `<div class="card"><div class="row"><b>Match ${r.i+1}</b><div class="grow"></div>${pill(r.t.matchup)}</div>
+    ${sel(names,r.t.team,`setPlan(${r.i},this.value)`)}${dup?'<div class="bad">Duplicate opponent!</div>':""}
+    <div class="kv"><span>Their quality overs</span><b>${r.t.qo}/28 (${r.t.attL})</b><span>Their batting threat</span><b>${f1(r.t.bat)} (${r.t.batL})</b></div>
+    <div class="hl"><div class="muted">OPENING PAIR</div><b>${r.pair?esc(r.pair.a)+" + "+esc(r.pair.b):"-"}</b></div>
+    <div class="hl"><div class="muted">PART-TIME BOWLER (over 3-5)</div><b>${r.pt?esc(r.pt.x.p.name):"-"}</b></div>
+    <p>${esc(pb.bp)}</p><p class="muted">${esc(pb.key)}</p></div>`}).join("");
+  h+=`<div class="card"><p class="muted">Logic: our strongest pair goes against the opponent with the most quality overs, the lightest pair against the weakest attack. The steadiest part-timer bowls against the most dangerous batting side. All main bowlers bowl in every match.</p></div>`;
+  return h;
+}
+function vRivals(){
+  return CACHE.opps.map(t=>{
+    const o=OPEN["r"+t.team], pb=o?playbook(t):null;
+    return `<div class="card" onclick="tog('r${t.team.replace(/'/g,"\\'")}')"><div class="row"><div class="grow"><b>${esc(t.team)}</b><div class="muted">Index ${f1(t.idx)} - rank ${t.rank}/12 - gap ${f1(t.gap)}</div></div>${pill(t.matchup)}</div>
+    <div class="row g"><span>Batting ${pill(t.batL)}</span><span>Attack ${pill(t.attL)}</span><span class="muted">${t.qo}/28 quality overs</span></div>
+    ${o?`<h3>Their batting</h3><p>${esc(pb.batting)}</p><h3>Their bowling</h3><p>${esc(pb.bowling)}</p><h3>Our batting plan</h3><p>${esc(pb.bp)}</p><h3>Our bowling plan</h3><p>${esc(pb.wp)}</p><h3>Key to the match</h3><p>${esc(pb.key)}</p>`:'<div class="muted">Tap for the playbook</div>'}</div>`}).join("");
+}
+function vGroups(){
+  const opps=CACHE.opps.slice().sort((a,b)=>b.idx-a.idx), nm_=opps.map(o=>o.team);
+  const combos=[];(function rec(s,c){if(c.length===5){combos.push(c.slice());return}for(let i=s;i<nm_.length;i++){c.push(nm_[i]);rec(i+1,c);c.pop()}})(0,[]);
+  const mean=g=>g.reduce((a,t)=>a+CACHE.by[t].idx,0)/g.length;
+  const vals=combos.map(mean).sort((a,b)=>a-b), lo=vals[Math.floor(vals.length/3)], hi=vals[Math.floor(2*vals.length/3)];
+  const tier=g=>{const m=mean(g);return m>=hi?"Hard":m<=lo?"Easy":"Medium"};
+  const cnt={Easy:0,Medium:0,Hard:0};combos.forEach(g=>cnt[tier(g)]++);
+  const top4=nm_.slice(0,4), dist=[0,0,0,0,0];combos.forEach(g=>dist[g.filter(t=>top4.includes(t)).length]++);
+  const mt=["All 4 top rivals are in the other group - a comfortable draw.","One tough match: Pair 1 and the full main-bowler attack for it.","Most common: two tough matches and two winnable ones.","Heavy group: only one comfortable match - give it to the lightest pair.","All four top rivals together."];
+  const typ=combos.slice().sort((a,b)=>Math.abs(mean(a)-vals.reduce((x,y)=>x+y,0)/vals.length)-Math.abs(mean(b)-vals.reduce((x,y)=>x+y,0)/vals.length))[0];
+  const ex=(lab,g)=>{const ds=g.slice().sort((a,b)=>CACHE.by[b].qo-CACHE.by[a].qo), wk=g.slice().sort((a,b)=>CACHE.by[a].bat-CACHE.by[b].bat);
+    return `<div class="role"><b>${lab}</b> <span class="muted">avg opponent index ${f1(mean(g))}</span><br>${g.map(esc).join(", ")}<br><span class="muted">Pair 1 vs ${esc(ds[0])}; Pair 4 vs ${esc(ds[ds.length-1])}. Part-time overs, lightest batting side first: ${wk.slice(0,4).map(esc).join(", ")}.</span></div>`};
+  return `<div class="card"><h2>Who could be in our group?</h2><p class="muted">Our 5 group-mates are any 5 of the 11 other teams (${combos.length} possible groups); we play 4 of the 5. Each team: a 4-in-11 chance of meeting us.</p></div>
+  <div class="card"><h3>How hard could the group be?</h3><div class="kv"><span>Easy</span><b>${cnt.Easy} groups</b><span>Medium</span><b>${cnt.Medium} groups</b><span>Hard</span><b>${cnt.Hard} groups</b></div></div>
+  <div class="card"><h3>How many of the 4 strongest rivals land in our group?</h3><p class="muted">${top4.map(esc).join(", ")}</p>${dist.map((n,k)=>`<div class="role"><b>${k} of 4</b> - ${n} groups<br><span class="muted">${mt[k]}</span></div>`).join("")}</div>
+  <div class="card"><h3>Example groups</h3>${ex("Hardest possible",nm_.slice(0,5))}${ex("Most typical",typ)}${ex("Easiest possible",nm_.slice().reverse().slice(0,5))}</div>`;
+}
+function vSettings(){
+  return `<div class="card"><h2>Backup & sharing</h2><p class="muted">Your edits live only on this phone. Export them to keep a copy or send them to the captain.</p>
+  <button onclick="exp()">Export my points (file)</button> <button onclick="document.getElementById('imp').click()">Import</button><input type="file" id="imp" accept=".json" style="display:none" onchange="imp(this)">
+  <p><button class="danger" onclick="resetAll()">Reset everything to the captain's defaults</button></p></div>
+  <div class="card"><h2>Standard capability points</h2><p class="muted">Used when you have not typed your own value for a player.</p><div class="tw"><table><tr><th>Capability</th><th>Cap</th><th>Open</th><th>Main</th></tr>${S.caps.map((c,i)=>`<tr><td>${esc(c[0])}</td><td><input type="number" step="0.5" value="${c[1]}" onchange="setCap(${i},1,this.value)"></td><td><input type="number" step="0.5" value="${c[2]}" onchange="setCap(${i},2,this.value)"></td><td><select onchange="setCap(${i},3,this.value)"><option value="1" ${c[3]?"selected":""}>Yes</option><option value="0" ${c[3]?"":"selected"}>No</option></select></td></tr>`).join("")}</table></div></div>
+  <div class="card"><h2>Thresholds</h2>${SET_DEF.map(s=>`<div class="srow"><span>${esc(s[1])}</span><input type="number" step="any" value="${P(s[0])}" onchange="setSet('${s[0]}',this.value)"></div>`).join("")}</div>`;
+}
+
+/* ---------- actions ---------- */
+function rr(){compute();render()}
+function soft(){compute();saveS();hdr();softPlayers()}
+function tog(k){OPEN[k]=!OPEN[k];render()}
+function setTeam(t){PTEAM=t;render()}
+function setP(id,f,v,full){S.players[id][f]=v;saveS();compute();render()}
+function setN(id,f,v){const x=v===""?null:parseFloat(v);S.players[id][f]=(x==null||isNaN(x))?null:x;soft()}
+function setMM(id,v){S.players[id].mm=v===""?null:parseInt(v);saveS();compute();render()}
+function clr(id){const p=S.players[id];p.mc=p.mo=p.mm=null;saveS();compute();render()}
+function setPair(i,j,v){S.pairs[i][j]=v;saveS();compute();render()}
+function setPlan(i,v){S.planner[i]=v;saveS();render()}
+function setCap(i,j,v){S.caps[i][j]=parseFloat(v)||0;saveS();compute();render()}
+function setSet(k,v){const x=parseFloat(v);if(!isNaN(x))S.set[k]=x;saveS();compute();render()}
+function resetAll(){if(confirm("Reset all your points and settings?")){S=freshState();saveS();compute();render()}}
+function exp(){const b=new Blob([JSON.stringify(S)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="avenue-points.json";a.click()}
+function imp(inp){const f=inp.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const st=JSON.parse(r.result);if(st.players&&st.players.length===DATA.players.length){S=st;saveS();compute();render()}else alert("This file does not match the player list.")}catch(e){alert("Could not read the file.")}};r.readAsText(f)}
+function setTab(t){TAB=t;window.scrollTo(0,0);render()}
+
+const TABS=[["home","Home",vHome],["plan","Planner",vPlanner],["squad","Squad",vSquad],["teams","Teams",vTeams],["players","Players",vPlayers],["rivals","Rivals",vRivals],["groups","Groups",vGroups],["set","Settings",vSettings]];
+function hdr(){const m=CACHE.me,el=document.getElementById("hdr");if(el)el.innerHTML=`<b>Avenue Strikers</b> <span>${f1(m.idx)} - rank ${m.rank}/${CACHE.all.length} - ${esc(m.rating)}</span>`}
+function render(){
+  const t=TABS.find(x=>x[0]===TAB)||TABS[0];
+  document.getElementById("tabs").innerHTML=TABS.map(x=>`<button class="${x[0]===TAB?"on":""}" onclick="setTab('${x[0]}')">${x[1]}</button>`).join("");
+  document.getElementById("view").innerHTML=t[2]();
+  hdr(); if(TAB==="players")softPlayers();
+}
+function boot(){S=loadS();compute();render()}
+if(typeof document!=="undefined"&&document.getElementById&&document.getElementById("view"))boot();
+if(typeof module!=="undefined")module.exports={init(d){global.DATA=d;S=freshState();return compute()},playbook,squadPlan,getS:()=>S,compute,teamMetrics};
+</script></body></html>
